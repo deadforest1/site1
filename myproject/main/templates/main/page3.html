@@ -1,0 +1,128 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<div style="
+    position: sticky;
+    top: 0;
+    background-color: #333;
+    padding: 15px 0;
+    margin-bottom: 30px;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    text-align: center;
+">
+    <a href="#about-me" style="color: white; margin: 0 15px; text-decoration: none; padding: 5px 10px;">Обо мне</a>
+    <a href="#program" style="color: white; margin: 0 15px; text-decoration: none; padding: 5px 10px;">Программа</a>
+    <a href="#supervisor" style="color: white; margin: 0 15px; text-decoration: none; padding: 5px 10px;">Руководитель</a>
+    <a href="#manager" style="color: white; margin: 0 15px; text-decoration: none; padding: 5px 10px;">Менеджер</a>
+    <a href="#classmates" style="color: white; margin: 0 15px; text-decoration: none; padding: 5px 10px;">Сокурсники</a>
+    <a href="#top" style="color: white; margin: 0 15px; text-decoration: none; padding: 5px 10px; background-color: #555; border-radius: 3px;">↑ Наверх</a>
+</div>
+
+
+<section id="about-me" style="margin-bottom: 40px; padding: 20px; border: 1px solid #ddd;">
+    <h2>Обо мне</h2>
+    <div style="display: flex; align-items: center;">
+        <div style="margin-right: 20px;">
+            {% if my_info.photo %}
+                <img src="{% static 'main/images/' %}{{ my_info.photo }}" alt="Мое фото" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
+            {% else %}
+                <div style="width: 150px; height: 150px; background-color: #ccc; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                    Фото
+                </div>
+            {% endif %}
+        </div>
+        <div>
+            <p><strong>ФИО:</strong> {{ my_info.fio }}</p>
+            <p><strong>Email:</strong> {{ my_info.email }}</p>
+            <p><strong>Телефон:</strong> {{ my_info.phone }}</p>
+        </div>
+    </div>
+</section>
+
+
+<section id="program" style="margin-bottom: 40px; padding: 20px; border: 1px solid #ddd;">
+    <h2>Образовательная программа</h2>
+    <p><strong>Название:</strong> {{ program_info.name }}</p>
+    <p><strong>Описание:</strong> {{ program_info.description }}</p>
+</section>
+
+<section id="supervisor" style="margin-bottom: 40px; padding: 20px; border: 1px solid #ddd;">
+    <h2>Руководитель программы</h2>
+    <div style="display: flex; align-items: center;">
+        <div style="margin-right: 20px;">
+            {% if supervisor_info.photo %}
+                <img src="{% static 'main/images/' %}{{ supervisor_info.photo }}" alt="Фото руководителя" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;">
+            {% else %}
+                <div style="width: 100px; height: 100px; background-color: #ccc; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                    Фото
+                </div>
+            {% endif %}
+        </div>
+        <div>
+            <p><strong>ФИО:</strong> {{ supervisor_info.fio }}</p>
+            <p><strong>Email:</strong> {{ supervisor_info.email }}</p>
+        </div>
+    </div>
+</section>
+
+
+<section id="manager" style="margin-bottom: 40px; padding: 20px; border: 1px solid #ddd;">
+    <h2>Менеджер программы</h2>
+    <div style="display: flex; align-items: center;">
+        <div style="margin-right: 20px;">
+            {% if manager_info.photo %}
+                <img src="{% static 'main/images/' %}{{ manager_info.photo }}" alt="Фото менеджера" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;">
+            {% else %}
+                <div style="width: 100px; height: 100px; background-color: #ccc; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                    Фото
+                </div>
+            {% endif %}
+        </div>
+        <div>
+            <p><strong>ФИО:</strong> {{ manager_info.fio }}</p>
+            <p><strong>Email:</strong> {{ manager_info.email }}</p>
+        </div>
+    </div>
+</section>
+
+
+<section id="classmates" style="margin-bottom: 40px; padding: 20px; border: 1px solid #ddd;">
+    <h2>Мои сокурсники</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        {% for classmate in classmates_info %}
+        <div style="border: 1px solid #ccc; padding: 15px; border-radius: 5px;">
+            <div style="display: flex; align-items: center;">
+                <div style="margin-right: 15px;">
+                    {% if classmate.photo %}
+                        <img src="{% static 'main/images/' %}{{ classmate.photo }}" alt="Фото сокурсника" style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;">
+                    {% else %}
+                        <div style="width: 80px; height: 80px; background-color: #ccc; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                            Фото
+                        </div>
+                    {% endif %}
+                </div>
+                <div>
+                    <p><strong>{{ classmate.fio }}</strong></p>
+                    <p>Email: {{ classmate.email }}</p>
+                    <p>Телефон: {{ classmate.phone }}</p>
+                    <p>Город: {{ classmate.city}}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+
+<div style="text-align: center; margin: 30px 0;">
+    <a href="#top" style="padding: 10px 20px; background-color: #333; color: white; text-decoration: none; border-radius: 5px;">Наверх</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+
+<h2>Локальные изображения</h2>
+
+<div style="display: flex; gap: 20px;">
+    <figure>
+        <img src="{% static 'main/images/photo_2026-02-08_13-28-03.jpg' %}" alt="Фото 1" style="max-width: 300px;">
+        <figcaption>Иллюстрация 1</figcaption>
+    </figure>
+    
+    <figure>
+        <img src="{% static 'main/images//photo_2026-02-07_23-36-45.jpg' %}" alt="Фото 2" style="max-width: 300px;">
+        <figcaption>Иллюстрвция 2</figcaption>
+    </figure>
+</div>
+{% endblock %}

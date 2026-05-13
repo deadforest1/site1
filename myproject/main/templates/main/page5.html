@@ -1,0 +1,79 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+
+<style>
+    
+    section {
+         scroll-margin-top: 60px;
+        margin-bottom: 40px;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+    }
+    .task-box {
+        background-color: #def0fc;
+        border-left: 5px solid #2196F3;
+    }
+    .result-box {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 4px;
+    }
+    .success {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+    }
+    .error {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+    }
+  
+    
+</style>
+
+<section id="task" class="task-box">
+    <h2> Условие задачи</h2>
+    <div style="font-size: 18px; line-height: 1.6;">
+        <p><strong>Валя хочет посчитать средний доход своих респондентов за последние три месяца. Напишите программу, которая поможет ей.</strong></p>
+        </strong></p>
+        <ol style="list-style-type: none; padding-left: 0;">
+            <li>✓ На первой строке через точку с запятой и пробел записываются данные о респонденте и его доходах соответственно.</li>
+            <li>✓ Гарантируется, что строка состоит из данных минимум об одном человеке.</li>
+            <li>✓ Выводится список кортежей, в каждом из которых сначала идет имя человека, а затем его средний доход, округленный с помощью функции round().</li>
+            
+        </ol>
+    </div>
+</section>
+  
+   
+    {% if error %}
+    <div class="result-box error">
+        <strong>Ошибка:</strong> {{ error }}
+    </div>
+    {% endif %}
+    
+    {% if result %}
+    <div class="result-box success">
+        
+        
+        <p style="margin-top: 15px; font-family: monospace;">
+            <strong>Итоговый список:</strong> {{ result }}
+        </p>
+    </div>
+    {% endif %}
+
+
+<div style="text-align: center; margin: 30px 0;">
+    <a href="#top" style="padding: 10px 30px; background-color: #333; color: white; text-decoration: none; border-radius: 5px; display: inline-block;">↑ Наверх</a>
+</div>
+
+{% endblock %}
